@@ -1,5 +1,5 @@
 import './App.css';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   FiMail, FiLock, FiSend, FiUsers, FiTag, FiLogOut, FiCheck,
   FiAlertCircle, FiShield, FiZap, FiUnlock, FiArrowRight,
@@ -11,6 +11,10 @@ function App() {
   const [authenticated, setAuthenticated] = useState(false);
   const [toast, setToast] = useState(null);
   const timer = useRef(null);
+
+  useEffect(() => {
+    document.title = 'Couponz';
+  }, []);
 
   const notify = (type, text) => {
     setToast({ type, text });
