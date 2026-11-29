@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   FiMail, FiLock, FiSend, FiUsers, FiTag, FiLogOut, FiCheck,
   FiAlertCircle, FiShield, FiZap, FiUnlock, FiArrowRight,
-  FiArrowDown, FiCheckCircle, FiEdit3, FiBell, FiGift, FiInbox, FiChevronDown,
+  FiTrendingUp, FiCheckCircle, FiEdit3, FiBell, FiGift, FiInbox, FiChevronDown,
 } from 'react-icons/fi';
 
 const API = 'https://h3scynmcn9.execute-api.us-west-1.amazonaws.com';
@@ -92,9 +92,13 @@ function Login({ onSuccess, notify }) {
             <li><span className="feature-icon"><FiSend /></span>One message, the whole list, done</li>
             <li><span className="feature-icon"><FiUsers /></span>Regulars who keep coming back</li>
           </ul>
-          <a href="#demo" className="btn btn-ghost hero-more">
-            Show me the dashboard <FiArrowDown />
-          </a>
+          <div className="brag">
+            <span className="brag-icon"><FiTrendingUp /></span>
+            <p>
+              Currently serving <strong>1,200+ users</strong> for <strong>RK Indian Food</strong>,
+              boosting weekly revenue by <strong className="accent">20%</strong>.
+            </p>
+          </div>
         </section>
 
         <form className="card login-card" onSubmit={handleLogin}>
@@ -147,7 +151,7 @@ function Login({ onSuccess, notify }) {
         <div className="stat">
           <span className="stat-icon"><FiZap /></span>
           <strong>+20%</strong>
-          <span className="muted small">weekly revenue for a local restaurant. Not bad for some emails.</span>
+          <span className="muted small">weekly revenue for RK Indian Food. Not bad for some emails.</span>
         </div>
       </section>
 
