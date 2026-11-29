@@ -83,20 +83,19 @@ function Login({ onSuccess, notify }) {
           <Brand />
           <h1>Exclusive deals,<br /><span className="accent">straight to the inbox.</span></h1>
           <p className="muted">
-            Couponz is how a local spot gets its regulars back on a slow Tuesday.
-            People sign up for deals, you send them out, and everybody wins
-            (especially whoever's in charge of the tacos).
+            Couponz is the email list behind RK Indian Food's deals. People sign up,
+            we send them coupons, and they show up hungry. That's pretty much it.
           </p>
           <ul className="features">
-            <li><span className="feature-icon"><FiMail /></span>A list of people who actually asked for this</li>
-            <li><span className="feature-icon"><FiSend /></span>One message, the whole list, done</li>
-            <li><span className="feature-icon"><FiUsers /></span>Regulars who keep coming back</li>
+            <li><span className="feature-icon"><FiMail /></span>Only people who signed up get emails</li>
+            <li><span className="feature-icon"><FiSend /></span>Send one deal to the whole list at once</li>
+            <li><span className="feature-icon"><FiUsers /></span>Keep customers coming back for seconds</li>
           </ul>
           <div className="brag">
             <span className="brag-icon"><FiTrendingUp /></span>
             <p>
-              Currently serving <strong>1,200+ users</strong> for <strong>RK Indian Food</strong> with
-              500+ campaigns every two weeks, boosting weekly revenue by <strong className="accent">20%</strong>.
+              Right now we're sending deals to <strong>1,200+ people</strong> for <strong>RK Indian Food</strong>,
+              500+ campaigns every couple of weeks, and weekly sales are up <strong className="accent">20%</strong>.
             </p>
           </div>
         </section>
@@ -121,11 +120,11 @@ function Login({ onSuccess, notify }) {
           </button>
 
           <div className="unlock-list">
-            <p className="unlock-title">Once you're in:</p>
+            <p className="unlock-title">After you sign in you can:</p>
             <ul>
-              <li><FiCheckCircle /> Add people to the list (with their permission, we're not monsters)</li>
-              <li><FiCheckCircle /> Write a deal and send it to everyone</li>
-              <li><FiCheckCircle /> Lock the send button so the cat can't</li>
+              <li><FiCheckCircle /> Add new people to the list (they have to say yes first)</li>
+              <li><FiCheckCircle /> Write up a deal and send it to everyone</li>
+              <li><FiCheckCircle /> Lock the send button so nobody hits it by accident</li>
             </ul>
           </div>
         </form>
@@ -140,15 +139,15 @@ function Login({ onSuccess, notify }) {
       <section id="demo" className="section preview">
         <div className="preview-copy">
           <span className="eyebrow">Sneak peek</span>
-          <h2>Two cards. <span className="accent">That's the whole dashboard.</span></h2>
+          <h2>Here's the whole dashboard. <span className="accent">Yep, that's it.</span></h2>
           <p className="muted">
-            One to add people, one to send them stuff. We tried to think of a third and couldn't.
+            There's one box for adding people and one for sending them deals. We thought about adding more and decided we like it simple.
           </p>
           <ul className="check-list">
-            <li><FiCheck /> Nobody gets added without ticking the opt-in box</li>
-            <li><FiCheck /> Room for 2,000 characters, with a counter so you don't ramble</li>
-            <li><FiCheck /> Broadcast stays locked until you really mean it</li>
-            <li><FiCheck /> One last "you sure?" before anything goes out</li>
+            <li><FiCheck /> People have to check the opt-in box before they're added</li>
+            <li><FiCheck /> You get 2,000 characters, which is plenty for a coupon</li>
+            <li><FiCheck /> Sending stays locked until you unlock it</li>
+            <li><FiCheck /> It asks if you're sure before anything goes out</li>
           </ul>
         </div>
 
@@ -192,10 +191,10 @@ function Login({ onSuccess, notify }) {
       {/* ----- Feature grid ----- */}
       <section id="features" className="section">
         <div className="section-head">
-          <span className="eyebrow">What's in the box</span>
-          <h2>Small toolkit. Does its job.</h2>
+          <span className="eyebrow">Features</span>
+          <h2>It doesn't do everything, just the important stuff</h2>
           <p className="muted">
-            No 40-tab settings page. Just the stuff you need to get deals out the door.
+            You won't find a giant settings page here. It sends good deals to people who want them, and that's the job.
           </p>
         </div>
 
@@ -214,32 +213,32 @@ function Login({ onSuccess, notify }) {
       <section className="section">
         <div className="section-head">
           <span className="eyebrow">How it works</span>
-          <h2>Three steps. Four if you count coffee.</h2>
+          <h2>Three steps, and none of them are hard</h2>
         </div>
         <ol className="steps">
           <li className="step">
             <span className="step-num">1</span>
             <h3>Collect</h3>
-            <p className="muted">People opt in, and your list grows. No buying sketchy email lists.</p>
+            <p className="muted">People sign up and agree to get deals, and your list grows on its own.</p>
           </li>
           <li className="step">
             <span className="step-num">2</span>
             <h3>Compose</h3>
-            <p className="muted">Write the deal: two-for-one tacos, 20% off, whatever needs to move this week.</p>
+            <p className="muted">Write up whatever you're running this week, like 20% off or a lunch special.</p>
           </li>
           <li className="step">
             <span className="step-num">3</span>
             <h3>Send</h3>
-            <p className="muted">Unlock, confirm, hit send. Then go do literally anything else.</p>
+            <p className="muted">Unlock it, confirm, and send. Then go grab something to eat.</p>
           </li>
         </ol>
       </section>
 
       <section className="section tech">
-        <span className="eyebrow">For the nerds</span>
+        <span className="eyebrow">How it's built</span>
         <p className="muted">
-          React up front, Express on Node.js behind it, running serverless on AWS Lambda with
-          DynamoDB holding the list. Deployed on Vercel. It scales, so you don't have to think about it.
+          The front end is React, and the backend is Express on Node.js running on AWS Lambda,
+          with DynamoDB storing the email list. The site itself is hosted on Vercel.
         </p>
         <div className="tech-tags">
           <span>React</span><span>Node.js</span><span>Express</span>
@@ -249,19 +248,19 @@ function Login({ onSuccess, notify }) {
 
       <footer className="landing-footer">
         <Brand small />
-        <span className="muted small">Made for people who love a good deal.</span>
+        <span className="muted small">Good deals for people who like to eat.</span>
       </footer>
     </main>
   );
 }
 
 const LANDING_FEATURES = [
-  { icon: FiCheckCircle, title: 'Opt-in or bust', text: "Nobody gets added without ticking the box. Your list is people who want to hear from you, not people reaching for the spam button." },
-  { icon: FiMail, title: 'Typo patrol', text: 'Emails get checked as you type, so half-finished addresses like "jane@" never sneak onto the list.' },
-  { icon: FiEdit3, title: 'Say whatever you want', text: "A coupon code, a flash sale, a \"we made soup today.\" It's your message." },
-  { icon: FiLock, title: 'The big button has a lid', text: 'Sending stays locked until you arm it, then it asks "are you sure?" one more time. Oops-proof.' },
-  { icon: FiShield, title: 'Password at the door', text: 'Only folks with the password get into the dashboard. Everyone else gets this lovely page.' },
-  { icon: FiBell, title: 'It tells you what happened', text: 'Saved? Sent? Something broke? A little pop-up tells you right away. No guessing.' },
+  { icon: FiCheckCircle, title: 'People opt in first', text: "Nobody gets added unless they agree to get emails, so you're not ending up in anyone's spam folder." },
+  { icon: FiMail, title: 'Catches bad emails', text: "If an address is missing something, like everything after the @, it won't let you save it." },
+  { icon: FiEdit3, title: 'Write your own messages', text: 'Coupon codes, a weekend sale, or just letting people know the biryani is back. Up to you.' },
+  { icon: FiLock, title: 'Hard to send by accident', text: 'The send button stays locked until you unlock it, and then it double-checks with you anyway.' },
+  { icon: FiShield, title: 'Admins only', text: 'You need the password to get into the dashboard. Everyone else just gets to look at this page.' },
+  { icon: FiBell, title: 'Tells you what happened', text: 'A little message pops up after everything you do, so you know if it worked or if something went wrong.' },
 ];
 
 /* ---------- Dashboard ---------- */
