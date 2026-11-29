@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   FiMail, FiLock, FiSend, FiUsers, FiTag, FiLogOut, FiCheck,
   FiAlertCircle, FiShield, FiZap, FiUnlock, FiArrowRight,
-  FiTrendingUp, FiCheckCircle, FiEdit3, FiBell, FiGift, FiInbox, FiChevronDown,
+  FiTrendingUp, FiCheckCircle, FiEdit3, FiBell, FiInbox, FiChevronDown,
 } from 'react-icons/fi';
 
 const API = 'https://h3scynmcn9.execute-api.us-west-1.amazonaws.com';
@@ -95,8 +95,8 @@ function Login({ onSuccess, notify }) {
           <div className="brag">
             <span className="brag-icon"><FiTrendingUp /></span>
             <p>
-              Currently serving <strong>1,200+ users</strong> for <strong>RK Indian Food</strong>,
-              boosting weekly revenue by <strong className="accent">20%</strong>.
+              Currently serving <strong>1,200+ users</strong> for <strong>RK Indian Food</strong> with
+              500+ campaigns every two weeks, boosting weekly revenue by <strong className="accent">20%</strong>.
             </p>
           </div>
         </section>
@@ -135,25 +135,6 @@ function Login({ onSuccess, notify }) {
         <span>More info</span>
         <FiChevronDown />
       </a>
-
-      {/* ----- Results ----- */}
-      <section className="stats" aria-label="Results">
-        <div className="stat">
-          <span className="stat-icon"><FiUsers /></span>
-          <strong>1,200+</strong>
-          <span className="muted small">people on the list</span>
-        </div>
-        <div className="stat">
-          <span className="stat-icon"><FiGift /></span>
-          <strong>500+</strong>
-          <span className="muted small">coupons, offers &amp; ads sent every two weeks</span>
-        </div>
-        <div className="stat">
-          <span className="stat-icon"><FiZap /></span>
-          <strong>+20%</strong>
-          <span className="muted small">weekly revenue for RK Indian Food. Not bad for some emails.</span>
-        </div>
-      </section>
 
       {/* ----- Product preview ----- */}
       <section id="demo" className="section preview">
