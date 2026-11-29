@@ -252,6 +252,23 @@ textarea { min-height: 160px; resize: vertical; line-height: 1.5; }
 /* ---------- Landing (sign-in screen) ---------- */
 html { scroll-behavior: smooth; }
 .landing { max-width: 1100px; margin: 0 auto; }
+/* leave room so the scroll cue + stats peek above the fold */
+.landing .login { min-height: calc(100vh - 170px); padding-top: 24px; }
+
+.scroll-cue {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: max-content; margin: 8px auto 0;
+  color: var(--muted); text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: color 0.15s;
+}
+.scroll-cue:hover { color: var(--accent); }
+.scroll-cue svg { font-size: 22px; color: var(--accent); animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation: none; } }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
@@ -262,8 +279,6 @@ html { scroll-behavior: smooth; }
   background: var(--accent-soft);
   border: 1px solid rgba(34, 224, 122, 0.25);
 }
-.hero .eyebrow { margin-top: 28px; }
-.hero .eyebrow + h1 { margin-top: 18px; }
 .hero-more { margin-top: 32px; text-decoration: none; }
 
 .unlock-list { border-top: 1px solid var(--border); padding-top: 18px; }
