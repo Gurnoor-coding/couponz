@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   FiMail, FiLock, FiSend, FiUsers, FiTag, FiLogOut, FiCheck,
   FiAlertCircle, FiShield, FiZap, FiUnlock, FiArrowRight,
-  FiTrendingUp, FiCheckCircle, FiEdit3, FiBell, FiInbox, FiChevronDown,
+  FiTrendingUp, FiCheckCircle, FiEdit3, FiLayers, FiInbox, FiChevronDown,
 } from 'react-icons/fi';
 
 const API = 'https://h3scynmcn9.execute-api.us-west-1.amazonaws.com';
@@ -83,13 +83,14 @@ function Login({ onSuccess, notify }) {
           <Brand />
           <h1>Exclusive deals,<br /><span className="accent">straight to the inbox.</span></h1>
           <p className="muted">
-            Couponz is the email list behind RK Indian Food's deals. People sign up,
-            we send them coupons, and they show up hungry. That's pretty much it.
+            Couponz runs the email marketing for RK Indian Food. It handles full campaigns, sends
+            them in batches, and lets you customize every message and coupon confirmation. Think of it
+            as a marketing department that fits in a browser tab and has never once asked for a budget meeting.
           </p>
           <ul className="features">
-            <li><span className="feature-icon"><FiMail /></span>Only people who signed up get emails</li>
-            <li><span className="feature-icon"><FiSend /></span>Send one deal to the whole list at once</li>
-            <li><span className="feature-icon"><FiUsers /></span>Keep customers coming back for seconds</li>
+            <li><span className="feature-icon"><FiMail /></span>Full email marketing campaigns, not just coupons</li>
+            <li><span className="feature-icon"><FiLayers /></span>Batch sending to the whole list</li>
+            <li><span className="feature-icon"><FiEdit3 /></span>Custom messages and coupon confirmations</li>
           </ul>
           <div className="brag">
             <span className="brag-icon"><FiTrendingUp /></span>
@@ -120,11 +121,11 @@ function Login({ onSuccess, notify }) {
           </button>
 
           <div className="unlock-list">
-            <p className="unlock-title">After you sign in you can:</p>
+            <p className="unlock-title">After you sign in you can</p>
             <ul>
-              <li><FiCheckCircle /> Add new people to the list (they have to say yes first)</li>
-              <li><FiCheckCircle /> Write up a deal and send it to everyone</li>
-              <li><FiCheckCircle /> Lock the send button so nobody hits it by accident</li>
+              <li><FiCheckCircle /> Grow your list with real, opted-in customers</li>
+              <li><FiCheckCircle /> Build and launch a campaign in minutes</li>
+              <li><FiCheckCircle /> Keep sending locked until you're ready</li>
             </ul>
           </div>
         </form>
@@ -139,15 +140,15 @@ function Login({ onSuccess, notify }) {
       <section id="demo" className="section preview">
         <div className="preview-copy">
           <span className="eyebrow">Sneak peek</span>
-          <h2>Here's the whole dashboard. <span className="accent">Yep, that's it.</span></h2>
+          <h2>The admin dashboard</h2>
           <p className="muted">
-            There's one box for adding people and one for sending them deals. We thought about adding more and decided we like it simple.
+            You can add subscribers and launch campaigns from one screen. Batching, confirmations and delivery all happen in the background, so you can focus on writing a great offer.
           </p>
           <ul className="check-list">
-            <li><FiCheck /> People have to check the opt-in box before they're added</li>
-            <li><FiCheck /> You get 2,000 characters, which is plenty for a coupon</li>
-            <li><FiCheck /> Sending stays locked until you unlock it</li>
-            <li><FiCheck /> It asks if you're sure before anything goes out</li>
+            <li><FiCheck /> Every subscriber opts in before they're added</li>
+            <li><FiCheck /> Messages can be up to 2,000 characters</li>
+            <li><FiCheck /> Campaigns stay locked until you arm them</li>
+            <li><FiCheck /> It asks you to confirm before anything goes out</li>
           </ul>
         </div>
 
@@ -192,9 +193,9 @@ function Login({ onSuccess, notify }) {
       <section id="features" className="section">
         <div className="section-head">
           <span className="eyebrow">Features</span>
-          <h2>It doesn't do everything, just the important stuff</h2>
+          <h2>What Couponz can do</h2>
           <p className="muted">
-            You won't find a giant settings page here. It sends good deals to people who want them, and that's the job.
+            Everything you need to run email campaigns for a restaurant, from growing the list to getting the offer out.
           </p>
         </div>
 
@@ -213,23 +214,23 @@ function Login({ onSuccess, notify }) {
       <section className="section">
         <div className="section-head">
           <span className="eyebrow">How it works</span>
-          <h2>Three steps, and none of them are hard</h2>
+          <h2>How a campaign goes out</h2>
         </div>
         <ol className="steps">
           <li className="step">
             <span className="step-num">1</span>
             <h3>Collect</h3>
-            <p className="muted">People sign up and agree to get deals, and your list grows on its own.</p>
+            <p className="muted">Customers opt in and get added to your list.</p>
           </li>
           <li className="step">
             <span className="step-num">2</span>
             <h3>Compose</h3>
-            <p className="muted">Write up whatever you're running this week, like 20% off or a lunch special.</p>
+            <p className="muted">Write your offer or announcement and customize it however you want.</p>
           </li>
           <li className="step">
             <span className="step-num">3</span>
             <h3>Send</h3>
-            <p className="muted">Unlock it, confirm, and send. Then go grab something to eat.</p>
+            <p className="muted">Unlock sending, confirm, and the campaign goes out to everyone on the list.</p>
           </li>
         </ol>
       </section>
@@ -237,8 +238,8 @@ function Login({ onSuccess, notify }) {
       <section className="section tech">
         <span className="eyebrow">How it's built</span>
         <p className="muted">
-          The front end is React, and the backend is Express on Node.js running on AWS Lambda,
-          with DynamoDB storing the email list. The site itself is hosted on Vercel.
+          The front end is built with React, and the backend runs Express and Node.js on AWS Lambda
+          with DynamoDB storing subscriber data. Everything is hosted on Vercel.
         </p>
         <div className="tech-tags">
           <span>React</span><span>Node.js</span><span>Express</span>
@@ -248,19 +249,19 @@ function Login({ onSuccess, notify }) {
 
       <footer className="landing-footer">
         <Brand small />
-        <span className="muted small">Good deals for people who like to eat.</span>
+        <span className="muted small">Exclusive deals, straight to the inbox.</span>
       </footer>
     </main>
   );
 }
 
 const LANDING_FEATURES = [
-  { icon: FiCheckCircle, title: 'People opt in first', text: "Nobody gets added unless they agree to get emails, so you're not ending up in anyone's spam folder." },
-  { icon: FiMail, title: 'Catches bad emails', text: "If an address is missing something, like everything after the @, it won't let you save it." },
-  { icon: FiEdit3, title: 'Write your own messages', text: 'Coupon codes, a weekend sale, or just letting people know the biryani is back. Up to you.' },
-  { icon: FiLock, title: 'Hard to send by accident', text: 'The send button stays locked until you unlock it, and then it double-checks with you anyway.' },
-  { icon: FiShield, title: 'Admins only', text: 'You need the password to get into the dashboard. Everyone else just gets to look at this page.' },
-  { icon: FiBell, title: 'Tells you what happened', text: 'A little message pops up after everything you do, so you know if it worked or if something went wrong.' },
+  { icon: FiCheckCircle, title: 'Opt-in only', text: "Every subscriber agrees to get emails before they're added, which keeps your list clean and your emails out of spam." },
+  { icon: FiMail, title: 'Email validation', text: "Invalid addresses are caught before they're saved, so every campaign reaches a real inbox." },
+  { icon: FiEdit3, title: 'Fully custom campaigns', text: 'Send weekend specials, new menu items, coupon codes or any announcement you want, written your way.' },
+  { icon: FiLayers, title: 'Batch sending', text: 'Campaigns go out in batches, so even large lists are delivered smoothly and reliably.' },
+  { icon: FiInbox, title: 'Instant coupon confirmations', text: 'New subscribers get a confirmation email as soon as they sign up, so they know their deals are on the way.' },
+  { icon: FiLock, title: 'Built-in safety lock', text: 'Sending stays locked until you unlock it and asks you to confirm, so nothing goes out by accident.' },
 ];
 
 /* ---------- Dashboard ---------- */
