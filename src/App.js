@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   FiMail, FiLock, FiSend, FiUsers, FiTag, FiLogOut, FiCheck,
   FiAlertCircle, FiShield, FiZap, FiUnlock, FiArrowRight,
-  FiArrowDown, FiCheckCircle, FiEdit3, FiBell, FiGift, FiInbox,
+  FiArrowDown, FiCheckCircle, FiEdit3, FiBell, FiGift, FiInbox, FiChevronDown,
 } from 'react-icons/fi';
 
 const API = 'https://h3scynmcn9.execute-api.us-west-1.amazonaws.com';
@@ -81,19 +81,19 @@ function Login({ onSuccess, notify }) {
       <div className="login">
         <section className="hero">
           <Brand />
-          <span className="eyebrow"><FiZap /> Coupon &amp; email marketing, simplified</span>
           <h1>Exclusive deals,<br /><span className="accent">straight to the inbox.</span></h1>
           <p className="muted">
-            Couponz lets people subscribe to exclusive coupons and marketing emails.
-            Admins sign in to manage the list and send custom announcements.
+            Couponz is how a local spot gets its regulars back on a slow Tuesday.
+            People sign up for deals, you send them out, and everybody wins
+            (especially whoever's in charge of the tacos).
           </p>
           <ul className="features">
-            <li><span className="feature-icon"><FiMail /></span>Collect opted-in subscribers</li>
-            <li><span className="feature-icon"><FiSend /></span>Broadcast custom messages</li>
-            <li><span className="feature-icon"><FiUsers /></span>Grow your audience</li>
+            <li><span className="feature-icon"><FiMail /></span>A list of people who actually asked for this</li>
+            <li><span className="feature-icon"><FiSend /></span>One message, the whole list, done</li>
+            <li><span className="feature-icon"><FiUsers /></span>Regulars who keep coming back</li>
           </ul>
-          <a href="#features" className="btn btn-ghost hero-more">
-            See everything Couponz can do <FiArrowDown />
+          <a href="#demo" className="btn btn-ghost hero-more">
+            Show me the dashboard <FiArrowDown />
           </a>
         </section>
 
@@ -117,70 +117,53 @@ function Login({ onSuccess, notify }) {
           </button>
 
           <div className="unlock-list">
-            <p className="unlock-title">Once you're in, you can:</p>
+            <p className="unlock-title">Once you're in:</p>
             <ul>
-              <li><FiCheckCircle /> Add new subscribers to the coupon list</li>
-              <li><FiCheckCircle /> Write and send announcements to everyone</li>
-              <li><FiCheckCircle /> Lock sending to avoid accidental blasts</li>
+              <li><FiCheckCircle /> Add people to the list (with their permission, we're not monsters)</li>
+              <li><FiCheckCircle /> Write a deal and send it to everyone</li>
+              <li><FiCheckCircle /> Lock the send button so the cat can't</li>
             </ul>
           </div>
         </form>
       </div>
+
+      <a href="#demo" className="scroll-cue">
+        <span>More info</span>
+        <FiChevronDown />
+      </a>
 
       {/* ----- Results ----- */}
       <section className="stats" aria-label="Results">
         <div className="stat">
           <span className="stat-icon"><FiUsers /></span>
           <strong>1,200+</strong>
-          <span className="muted small">subscribers reached</span>
+          <span className="muted small">people on the list</span>
         </div>
         <div className="stat">
           <span className="stat-icon"><FiGift /></span>
           <strong>500+</strong>
-          <span className="muted small">coupon, offer &amp; ad campaigns sent biweekly</span>
+          <span className="muted small">coupons, offers &amp; ads sent every two weeks</span>
         </div>
         <div className="stat">
           <span className="stat-icon"><FiZap /></span>
           <strong>+20%</strong>
-          <span className="muted small">weekly revenue for a local restaurant</span>
-        </div>
-      </section>
-
-      {/* ----- Feature grid ----- */}
-      <section id="features" className="section">
-        <div className="section-head">
-          <span className="eyebrow">Features</span>
-          <h2>Everything you need to run a coupon list</h2>
-          <p className="muted">
-            A focused set of tools to collect subscribers the right way and reach them when you have a deal worth sharing.
-          </p>
-        </div>
-
-        <div className="feature-grid">
-          {LANDING_FEATURES.map(({ icon: Icon, title, text }) => (
-            <article className="feature-card" key={title}>
-              <span className="feature-icon"><Icon /></span>
-              <h3>{title}</h3>
-              <p className="muted">{text}</p>
-            </article>
-          ))}
+          <span className="muted small">weekly revenue for a local restaurant. Not bad for some emails.</span>
         </div>
       </section>
 
       {/* ----- Product preview ----- */}
-      <section className="section preview">
+      <section id="demo" className="section preview">
         <div className="preview-copy">
-          <span className="eyebrow">Inside the dashboard</span>
-          <h2>Two tools. <span className="accent">Zero clutter.</span></h2>
+          <span className="eyebrow">Sneak peek</span>
+          <h2>Two cards. <span className="accent">That's the whole dashboard.</span></h2>
           <p className="muted">
-            The admin dashboard keeps things simple: one card to add subscribers, one card to
-            broadcast your message. Everything you need, nothing you don't.
+            One to add people, one to send them stuff. We tried to think of a third and couldn't.
           </p>
           <ul className="check-list">
-            <li><FiCheck /> Subscribers must check an opt-in box before they're added</li>
-            <li><FiCheck /> Messages up to 2,000 characters with a live counter</li>
-            <li><FiCheck /> Broadcast stays locked until you deliberately arm it</li>
-            <li><FiCheck /> A final confirmation before anything goes out</li>
+            <li><FiCheck /> Nobody gets added without ticking the opt-in box</li>
+            <li><FiCheck /> Room for 2,000 characters, with a counter so you don't ramble</li>
+            <li><FiCheck /> Broadcast stays locked until you really mean it</li>
+            <li><FiCheck /> One last "you sure?" before anything goes out</li>
           </ul>
         </div>
 
@@ -221,36 +204,57 @@ function Login({ onSuccess, notify }) {
         </div>
       </section>
 
+      {/* ----- Feature grid ----- */}
+      <section id="features" className="section">
+        <div className="section-head">
+          <span className="eyebrow">What's in the box</span>
+          <h2>Small toolkit. Does its job.</h2>
+          <p className="muted">
+            No 40-tab settings page. Just the stuff you need to get deals out the door.
+          </p>
+        </div>
+
+        <div className="feature-grid">
+          {LANDING_FEATURES.map(({ icon: Icon, title, text }) => (
+            <article className="feature-card" key={title}>
+              <span className="feature-icon"><Icon /></span>
+              <h3>{title}</h3>
+              <p className="muted">{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* ----- How it works ----- */}
       <section className="section">
         <div className="section-head">
           <span className="eyebrow">How it works</span>
-          <h2>From sign-up to inbox in three steps</h2>
+          <h2>Three steps. Four if you count coffee.</h2>
         </div>
         <ol className="steps">
           <li className="step">
             <span className="step-num">1</span>
             <h3>Collect</h3>
-            <p className="muted">Add subscribers who've agreed to receive coupons and marketing emails.</p>
+            <p className="muted">People opt in, and your list grows. No buying sketchy email lists.</p>
           </li>
           <li className="step">
             <span className="step-num">2</span>
             <h3>Compose</h3>
-            <p className="muted">Write your announcement — a new coupon, a flash sale, or any update.</p>
+            <p className="muted">Write the deal: two-for-one tacos, 20% off, whatever needs to move this week.</p>
           </li>
           <li className="step">
             <span className="step-num">3</span>
             <h3>Send</h3>
-            <p className="muted">Arm the broadcast, confirm, and your message goes out to the whole list.</p>
+            <p className="muted">Unlock, confirm, hit send. Then go do literally anything else.</p>
           </li>
         </ol>
       </section>
 
       <section className="section tech">
-        <span className="eyebrow">Under the hood</span>
+        <span className="eyebrow">For the nerds</span>
         <p className="muted">
-          Built with a React front end and an Express.js / Node.js API running serverless on
-          AWS Lambda, with subscribers stored in DynamoDB. It scales with your list.
+          React up front, Express on Node.js behind it, running serverless on AWS Lambda with
+          DynamoDB holding the list. Deployed on Vercel. It scales, so you don't have to think about it.
         </p>
         <div className="tech-tags">
           <span>React</span><span>Node.js</span><span>Express</span>
@@ -260,19 +264,19 @@ function Login({ onSuccess, notify }) {
 
       <footer className="landing-footer">
         <Brand small />
-        <span className="muted small">Exclusive deals, straight to the inbox.</span>
+        <span className="muted small">Made for people who love a good deal.</span>
       </footer>
     </main>
   );
 }
 
 const LANDING_FEATURES = [
-  { icon: FiCheckCircle, title: 'Opt-in by design', text: 'Every subscriber has to agree to marketing emails before they can be added, so your list stays consent-based.' },
-  { icon: FiMail, title: 'Clean email list', text: 'Addresses are checked as you type, so typos and invalid emails never make it onto the list.' },
-  { icon: FiEdit3, title: 'Custom announcements', text: 'Write your own message for each send — coupon codes, sale alerts, or news for your audience.' },
-  { icon: FiLock, title: 'Accidental-send protection', text: 'Broadcasting is locked by default and asks for confirmation, so nothing goes out by mistake.' },
-  { icon: FiShield, title: 'Password-protected admin', text: 'Only people with the access password can manage subscribers or send messages.' },
-  { icon: FiBell, title: 'Instant feedback', text: 'Clear success and error notifications let you know exactly what happened after every action.' },
+  { icon: FiCheckCircle, title: 'Opt-in or bust', text: "Nobody gets added without ticking the box. Your list is people who want to hear from you, not people reaching for the spam button." },
+  { icon: FiMail, title: 'Typo patrol', text: 'Emails get checked as you type, so half-finished addresses like "jane@" never sneak onto the list.' },
+  { icon: FiEdit3, title: 'Say whatever you want', text: "A coupon code, a flash sale, a \"we made soup today.\" It's your message." },
+  { icon: FiLock, title: 'The big button has a lid', text: 'Sending stays locked until you arm it, then it asks "are you sure?" one more time. Oops-proof.' },
+  { icon: FiShield, title: 'Password at the door', text: 'Only folks with the password get into the dashboard. Everyone else gets this lovely page.' },
+  { icon: FiBell, title: 'It tells you what happened', text: 'Saved? Sent? Something broke? A little pop-up tells you right away. No guessing.' },
 ];
 
 /* ---------- Dashboard ---------- */
