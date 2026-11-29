@@ -256,6 +256,7 @@ html { scroll-behavior: smooth; }
 .landing .login { min-height: calc(100vh - 170px); padding-top: 24px; }
 
 .scroll-cue {
+  margin-bottom: -48px !important;
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   width: max-content; margin: 8px auto 0;
   color: var(--muted); text-decoration: none;
